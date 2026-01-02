@@ -25,9 +25,9 @@ Sonucu console'da yazdırınız.
 
 */
 
-// let userName = prompt("Adınızı Giriniz");
-// let userAge = Number(prompt("Yaşınızı Giriniz"));
-// let userAuthorityLevel = prompt("Yetki Seviyenizi Giriniz");
+let userName = prompt("Adınızı Giriniz");
+let userAge = Number(prompt("Yaşınızı Giriniz"));
+let userAuthorityLevel = prompt("Yetki Seviyenizi Giriniz (admin / editör / user)");
 
 let userInformations = {
   name: userName,
@@ -35,19 +35,14 @@ let userInformations = {
   authorityLevel: userAuthorityLevel
 }
 
-let userAgeStatus;
 let userAuthorityLevelStatus;
 
 if (userInformations.age < 18) {
-  userAgeStatus = "Reşit Değil";
-} else if (userInformations.age >= 18 && userInformations.authorityLevel === "admin") {
+  userAuthorityLevelStatus = "Reşit Değil";
+} else if (userInformations.authorityLevel === "admin") {
   userAuthorityLevelStatus = "Yönetici Erişimi";
-} else if (userInformations.age >= 18 && userInformations.authorityLevel === "editör") {
-  userAuthorityLevelStatus = "Standart Erişim";
-} else if (userInformations.age >= 18 && userInformations.authorityLevel === "user") {
-  userAuthorityLevelStatus = "Standart Erişim";
 } else {
-  console.log("Geçersiz Yetki");
+  userAuthorityLevelStatus = "Standart Erişim";
 }
 
-console.log(`Kullanıcı Adı : ${userName} Kullanıcı Yaşı: ${userAgeStatus} Kullanıcı Yetki Seviyesi : ${userAuthorityLevelStatus}`);
+console.log(`Kullanıcı Adı : ${userInformations.name} Kullanıcı Yaşı: ${userInformations.age} Kullanıcı Yetki Seviyesi : ${userAuthorityLevelStatus}`);
